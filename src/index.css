@@ -1,0 +1,465 @@
+:root {
+  font-family: 'Quicksand', 'Inter', system-ui, sans-serif;
+  /* Rounder font if available, fallback to Inter */
+  line-height: 1.5;
+  font-weight: 500;
+
+  color-scheme: light;
+  color: #5d5d5d;
+  /* Softer dark text */
+  background-color: #ffe6fa;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Cute Palette */
+  --primary-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  --surface-color: rgba(255, 255, 255, 0.6);
+  --surface-border: rgba(255, 255, 255, 0.8);
+  --accent-color: #ff6b6b;
+  --text-primary: #5d5d5d;
+  /* Dark grey for readability on light */
+  --text-secondary: #8b8b8b;
+
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  /* Whiter glass */
+  --glass-border: 2px solid rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 10px 40px rgba(255, 182, 193, 0.4);
+  /* Pink glow */
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100vw;
+  background: #ffe6fa;
+  background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+  /* Pastel rainbow-ish or pick one */
+  background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+  /* Warm sunset */
+  background: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+  /* Cotton Candy */
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Base Styles and Keyframes for Tick */
+.tick-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.tick-svg {
+  width: 80px;
+  height: 80px;
+  display: block;
+  stroke-width: 2;
+  stroke: #fff;
+  stroke-miterlimit: 10;
+  margin: 10% auto;
+}
+
+.tick-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: var(--accent-color);
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.tick-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+  stroke: #fff;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes angryShake {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.8);
+  }
+
+  25% {
+    transform: translate(-52%, -48%) rotate(-5deg) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-48%, -52%) rotate(5deg) scale(1.1);
+  }
+
+  75% {
+    transform: translate(-52%, -48%) rotate(-5deg) scale(1.1);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+}
+
+/* Angry Popup Styles */
+.angry-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(100, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  pointer-events: none;
+  /* Allow clicks through if needed, but mostly for visual blocking */
+}
+
+.angry-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.6);
+  border: 4px solid #fff;
+  text-align: center;
+  color: white;
+  min-width: 300px;
+  animation: angryShake 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.angry-popup h2 {
+  font-size: 3rem;
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 900;
+  text-shadow: 2px 2px 0px #000;
+}
+
+.angry-popup p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 10px;
+  text-shadow: 1px 1px 0px #000;
+}
+
+.angry-emoji {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Cute Popup Styles - Now Matching Angry Style */
+.cute-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  pointer-events: none;
+}
+
+.cute-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  /* Bold Green Gradient */
+  padding: 40px;
+  border-radius: 20px;
+  /* Match Angry */
+  box-shadow: 0 0 50px rgba(56, 239, 125, 0.6);
+  /* Green Glow */
+  border: 4px solid #fff;
+  text-align: center;
+  color: white;
+  /* Match Angry */
+  min-width: 300px;
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
+
+.cute-popup h2 {
+  font-size: 3rem;
+  /* Match Angry */
+  margin: 0;
+  font-weight: 900;
+  /* Match Angry */
+  color: white;
+  text-transform: uppercase;
+  /* Match Angry */
+  text-shadow: 2px 2px 0px #000;
+  /* Match Angry */
+}
+
+.cute-popup p {
+  font-size: 1.5rem;
+  /* Match Angry */
+  font-weight: 700;
+  /* Match Angry */
+  margin-top: 10px;
+  color: white;
+  text-shadow: 1px 1px 0px #000;
+  /* Match Angry */
+}
+
+.cute-emoji {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+/* Dare / Punishment Styles */
+@keyframes smoothReveal {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceInStatic {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.punishment-mode h2 {
+  color: #ff4b2b !important;
+  text-shadow: none;
+  animation: bounceInStatic 1s;
+  /* Fixed animation */
+}
+
+.dare-section {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 105, 180, 0.2);
+  /* Subtle pink border */
+  padding: 30px;
+  border-radius: 20px;
+  margin: 30px 0;
+  opacity: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  /* Clean shadow */
+  animation: smoothReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s forwards;
+}
+
+.dare-section h3 {
+  color: #ff6b6b;
+  margin-top: 0;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+
+.dare-text {
+  font-size: 1.5rem;
+  color: #5d5d5d;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.praise-text {
+  font-size: 1.5rem;
+  color: #00b894;
+  font-weight: bold;
+  animation: bounceInStatic 1s;
+  /* Fixed animation */
+}
+
+/* Romantic Message */
+.romantic-message {
+  margin: 20px 0;
+  animation: bounceInStatic 1s;
+}
+
+.romantic-message h3 {
+  font-family: 'Georgia', serif;
+  /* Classy serif for romance */
+  color: #ff6b6b;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.romantic-message p {
+  font-size: 1.3rem;
+  color: #5d5d5d;
+  margin: 5px 0;
+  font-weight: 600;
+}
+
+/* Input and Submit Button Styles */
+.input-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.input-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.quiz-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  border-color: #fbb4ec;
+  padding: 16px 20px;
+  font-size: 1.2rem;
+  color: rgb(56, 47, 47);
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.quiz-input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #667eea;
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+}
+
+.quiz-input::placeholder {
+  color: rgba(118, 108, 108, 0.5);
+}
+
+.submit-btn {
+  background: var(--primary-gradient);
+  border: none;
+  padding: 16px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 600px) {
+
+  .cute-popup,
+  .angry-popup {
+    min-width: 85vw;
+    padding: 25px;
+  }
+
+  .cute-popup h2,
+  .angry-popup h2 {
+    font-size: 2rem;
+  }
+
+  .cute-popup p,
+  .angry-popup p {
+    font-size: 1.2rem;
+  }
+
+  .dare-section {
+    padding: 20px;
+  }
+
+  .dare-text {
+    font-size: 1.2rem;
+  }
+
+  .romantic-message h3 {
+    font-size: 1.6rem;
+  }
+
+  .romantic-message p {
+    font-size: 1.1rem;
+  }
+}
